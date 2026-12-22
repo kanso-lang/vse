@@ -8,7 +8,7 @@ fn approval_winner voters
   argmax (to_list (list/map (range ncand) (c -> approval_col voters c)))
 
 fn approves v c
-  if (mean v < or_zero v[c]) 1 0
+  if (or_zero (mean v) < or_zero v[c]) 1 0
 
 fn argmax_except list skip
   first = if (skip == 1) 2 1
@@ -67,11 +67,12 @@ fn rank_first v elim
   fold (range ncand) 0 (b c -> keep_top v elim b c)
 
 # A voter who likes every candidate the same has no range to scale by, and
-# the rounding answers none for that division, so they score each one 0.
+# the division answers a `divide_by_zero`, so they score each one 0.
 fn score_ballot v c
   lo = or_zero (min v)
   hi = or_zero (max v)
-  or_zero (math/round (5.0 * (or_zero v[c] - lo) / (hi - lo)))
+  stars = or_zero (5.0 * (or_zero v[c] - lo) / (hi - lo))
+  or_zero (math/round stars)
 
 fn score_col voters c
   sum (list/map voters (v -> score_ballot v c))
