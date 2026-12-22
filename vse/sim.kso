@@ -65,8 +65,8 @@ fn utilities voters cands
   to_list (list/map voters (v -> to_list (list/map cands (c -> util v c))))
 
 fn vse socs winner
-  m = mean socs
-  (or_zero socs[winner] - m) / (or_zero (max socs) - m)
+  m = or_zero (mean socs)
+  or_zero ((or_zero socs[winner] - m) / (or_zero (max socs) - m))
 
 fn with_voters k acc vp
   cloud ncand dims [] .> (cp -> trials (k - 1) (tally acc (utilities vp cp)))

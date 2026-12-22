@@ -12,6 +12,9 @@ fn less? xs a b
 fn or_zero none
   0
 
+fn or_zero _:divide_by_zero
+  0
+
 fn or_zero n
   n
 
