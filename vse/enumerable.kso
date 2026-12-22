@@ -1,7 +1,19 @@
 import "std/list"
 
 fn argmax list
-  fold (range (length list)) 1 (b i -> if (list[b] < list[i]) i b)
+  fold (range (length list)) 1 (b i -> if (less? list b i) i b)
+
+fn less? xs a b
+  or_zero xs[a] < or_zero xs[b]
+
+# Every index in the simulation comes from a range over the list it reads, and
+# no list it takes the least or greatest of is empty, so for those the first
+# arm never runs.
+fn or_zero none
+  0
+
+fn or_zero n
+  n
 
 fn range n
   range_to n 1 []
