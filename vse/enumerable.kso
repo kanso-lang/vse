@@ -1,6 +1,6 @@
 import "std/list"
 
-fn argmax list
+pub fn argmax list
   fold (range (length list)) 1 (b i -> if (less? list b i) i b)
 
 fn less? xs a b
@@ -9,16 +9,16 @@ fn less? xs a b
 # Every index in the simulation comes from a range over the list it reads, and
 # no list it takes the least or greatest of is empty, so for those the first
 # arm never runs.
-fn or_zero none
+pub fn or_zero none
   0
 
-fn or_zero _:divide_by_zero
+pub fn or_zero _:divide_by_zero
   0
 
-fn or_zero n
+pub fn or_zero n
   n
 
-fn range n
+pub fn range n
   range_to n 1 []
 
 fn range_to n i acc

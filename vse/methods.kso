@@ -4,13 +4,13 @@ import "std/math"
 fn approval_col voters c
   sum (list/map voters (v -> approves v c))
 
-fn approval_winner voters
+pub fn approval_winner voters
   argmax (to_list (list/map (range ncand) (c -> approval_col voters c)))
 
 fn approves v c
   if (or_zero (mean v) < or_zero v[c]) 1 0
 
-fn argmax_except list skip
+pub fn argmax_except list skip
   first = if (skip == 1) 2 1
   fold (range (length list)) first (b i -> better list skip b i)
 
@@ -35,7 +35,7 @@ fn irv_go voters elim
 fn irv_next voters elim counts
   irv_go voters (push elim (min_alive counts elim))
 
-fn irv_winner voters
+pub fn irv_winner voters
   irv_go voters []
 
 fn keep_min counts elim b c
@@ -50,13 +50,13 @@ fn margin_or_high voters a b
 fn min_alive counts elim
   fold (range ncand) 0 (b c -> keep_min counts elim b c)
 
-fn minimax_winner voters
+pub fn minimax_winner voters
   argmax (to_list (list/map (range ncand) (c -> worst_margin voters c)))
 
 fn pair voters a b
   sum (list/map voters (v -> if (less? v b a) 1 0))
 
-fn plurality_winner voters
+pub fn plurality_winner voters
   firsts = list/map voters (v -> argmax v)
   argmax (to_list (list/map (range ncand) (c -> count firsts (x -> x == c))))
 
@@ -68,19 +68,19 @@ fn rank_first v elim
 
 # A voter who likes every candidate the same has no range to scale by, and
 # the division answers a `divide_by_zero`, so they score each one 0.
-fn score_ballot v c
+pub fn score_ballot v c
   lo = or_zero (min v)
   hi = or_zero (max v)
   stars = or_zero (5.0 * (or_zero v[c] - lo) / (hi - lo))
   or_zero (math/round stars)
 
-fn score_col voters c
+pub fn score_col voters c
   sum (list/map voters (v -> score_ballot v c))
 
-fn score_winner voters
+pub fn score_winner voters
   argmax (to_list (list/map (range ncand) (c -> score_col voters c)))
 
-fn star_winner voters
+pub fn star_winner voters
   totals = to_list (list/map (range ncand) (c -> score_col voters c))
   a = argmax totals
   b = argmax_except totals a
