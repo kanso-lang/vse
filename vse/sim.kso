@@ -22,9 +22,9 @@ pub fn means sums
   m = "minimax   VSE {or_zero sums[6] / runs}"
   print "{p}\n{a}\n{s}\n{t}\n{i}\n{m}"
 
-ncand = 5
+pub ncand = 5
 
-nvot = 20
+pub nvot = 20
 
 fn point 0 acc
   acc

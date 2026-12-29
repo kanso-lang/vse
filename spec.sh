@@ -15,6 +15,9 @@ export KANSO_SEED=$SEED
 echo "== the simulation still compiles =="
 "$KANSO" check .
 
+echo "== voting-method property tests =="
+"$KANSO" test vse
+
 echo "== the seeded table =="
 "$KANSO" run . > /tmp/vse_table.txt
 if diff bench/seeded_table.txt /tmp/vse_table.txt; then
