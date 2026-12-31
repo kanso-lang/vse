@@ -5,7 +5,7 @@ the voters are with the winner. It is written in kanso. `README.md` has the
 results.
 
 How the work is run (the tracker, merging, the writing voice, a failing spec
-before every fix) is written once, in kanso's `AGENTS.md` and `.agents/rules/`.
+before every fix) is written once, in kanso's `AGENTS.md`.
 Those rules hold here too: clone https://github.com/kanso-lang/kanso and read
 them. What is unfinished across the repositories is in kanso's
 `design/handoff.md`, while that file exists.
