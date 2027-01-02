@@ -1,7 +1,7 @@
 import "std/list"
 
 pub fn argmax list
-  fold (range (length list)) 1 (b i -> if (less? list b i) i b)
+  list/fold (range (length list)) 1 (b i -> if (less? list b i) i b)
 
 fn less? xs a b
   or_zero xs[a] < or_zero xs[b]

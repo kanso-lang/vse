@@ -41,14 +41,14 @@ fn in_range? w
   1 <= w and w <= ncand
 
 fn raise_cand v c bump
-  to_list (list/map (range ncand) (i -> bump_entry v c bump i))
+  list/to_list (list/map (range ncand) (i -> bump_entry v c bump i))
 
 fn setup_gen ()
   cands = prop/int_between 1 ncand
   prop/map2 (electorate_gen ()) cands setup
 
 fn unanimous voters c
-  to_list (list/map voters (v -> raise_cand v c 5000))
+  list/to_list (list/map voters (v -> raise_cand v c 5000))
 
 test_prop_anonymity =
   gen = electorate_gen ()
@@ -64,7 +64,7 @@ test_prop_minimax_condorcet =
 test_prop_score_ballot_bounds =
   gen = ballot_gen ()
   prop/for_all gen (v ->
-    all? (range ncand) (c ->
+    list/all? (range ncand) (c ->
       s = score_ballot v c
       0 <= s and s <= 5
     )
@@ -73,7 +73,7 @@ test_prop_score_ballot_bounds =
 test_prop_star_picks_score_finalist =
   gen = electorate_gen ()
   prop/for_all_n 40 gen (voters ->
-    totals = to_list (list/map (range ncand) (c -> score_col voters c))
+    totals = list/to_list (list/map (range ncand) (c -> score_col voters c))
     a = argmax totals
     b = argmax_except totals a
     w = star_winner voters
@@ -84,9 +84,9 @@ test_prop_unanimity =
   gen = setup_gen ()
   prop/for_all_n 40 gen (s ->
     stacked = unanimous s.voters s.champ
-    all? (all_winners stacked) (w -> w == s.champ)
+    list/all? (all_winners stacked) (w -> w == s.champ)
   )
 
 test_prop_winners_in_range =
   gen = electorate_gen ()
-  prop/for_all_n 40 gen (voters -> all? (all_winners voters) in_range?)
+  prop/for_all_n 40 gen (voters -> list/all? (all_winners voters) in_range?)
