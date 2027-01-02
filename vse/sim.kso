@@ -11,7 +11,7 @@ fn cloud n d acc
 dims = 2
 
 fn dist2 p q
-  sum (list/map (range (length p)) (d -> sq (or_zero p[d] - or_zero q[d])))
+  list/sum (list/map (range (length p)) (d -> sq (or_zero p[d] - or_zero q[d])))
 
 pub fn means sums
   p = "plurality VSE {or_zero sums[1] / runs}"
@@ -36,10 +36,10 @@ fn point d acc
 pub runs = 40000
 
 fn socutil voters c
-  sum (list/map voters (v -> or_zero v[c]))
+  list/sum (list/map voters (v -> or_zero v[c]))
 
 fn socutils voters
-  to_list (list/map (range ncand) (c -> socutil voters c))
+  list/to_list (list/map (range ncand) (c -> socutil voters c))
 
 fn sq x
   x * x
@@ -65,11 +65,14 @@ fn util vpos cpos
   0 - math/sqrt (dist2 vpos cpos)
 
 fn utilities voters cands
-  to_list (list/map voters (v -> to_list (list/map cands (c -> util v c))))
+  list/to_list (list/map voters (v -> util_row v cands))
+
+fn util_row v cands
+  list/to_list (list/map cands (c -> util v c))
 
 fn vse socs winner
-  m = or_zero (mean socs)
-  or_zero ((or_zero socs[winner] - m) / (or_zero (max socs) - m))
+  m = or_zero (list/mean socs)
+  or_zero ((or_zero socs[winner] - m) / (or_zero (list/max socs) - m))
 
 fn with_voters k acc vp
   cp = cloud ncand dims []
