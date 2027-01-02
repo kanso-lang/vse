@@ -1,5 +1,5 @@
-allocs=597909550
-alloc_bytes=31275330736
+allocs=593909550
+alloc_bytes=31211330736
 arena_blocks=2
 arena_peak_bytes=2097152
 cohort_frees=0
@@ -11,7 +11,7 @@ evac_bytes=22780512
 survive_slots=52
 put_mut_fast=0
 put_mut_grow=0
-push_mut_fast=3356265
+push_mut_fast=7356265
 push_mut_slow=110457375
 thunk_allocs=0
 thunk_forces=0
